@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Todo</h1>
+        <span class="date" id="currentDate"></span>
+      </div>
+      <div class="stats">
+        <span id="statsText">0件</span>
+      </div>
+    </header>
+
+    <div class="input-section">
+      <input type="text" id="todoInput" placeholder="新しいタスクを追加... (Enter で追加)" autocomplete="off">
+      <select id="prioritySelect" title="優先度">
+        <option value="high">🔴 高</option>
+        <option value="medium" selected>🟡 中</option>
+        <option value="low">🟢 低</option>
+      </select>
+      <button id="addBtn" title="追加">+</button>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">すべて</button>
+      <button class="filter-btn" data-filter="active">未完了</button>
+      <button class="filter-btn" data-filter="completed">完了済み</button>
+    </div>
+
+    <ul class="todo-list" id="todoList">
+      <li class="empty-state" id="emptyState">
+        <div class="empty-icon">✓</div>
+        <p>タスクはありません</p>
+      </li>
+    </ul>
+
+    <footer class="footer">
+      <span id="itemCount">0件の未完了タスク</span>
+      <button id="clearCompleted" class="clear-btn">完了済みを削除</button>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
